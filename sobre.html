@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>about — nayara almeida</title>
+  <meta name="description" content="Sobre Nayara Almeida, estudante de design gráfico.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- FUNDO ANIMADO (igual em todas as páginas) -->
+  <div id="fundo" aria-hidden="true">
+    <span class="mancha m1"></span>
+    <span class="mancha m2"></span>
+    <span class="mancha m3"></span>
+    <span class="mancha m4"></span>
+    <span class="mancha branca b1"></span>
+    <span class="mancha branca b2"></span>
+    <span class="granulacao"></span>
+  </div>
+
+  <!-- CABEÇALHO (igual em todas as páginas) -->
+  <header class="cabecalho">
+    <div class="cabecalho-esquerda">
+
+      <!-- Nuvem: ao clicar, troca a cor do fundo -->
+      <button class="nuvem" id="botaoNuvem" type="button"
+              aria-label="Mudar a cor do fundo" title="Mudar a cor do fundo">
+        <svg viewBox="0 0 64 40" aria-hidden="true">
+          <path d="M16 36
+                   C8 36 3 31 3 25
+                   C3 19.5 7 15.5 12.5 14.8
+                   C13.5 8.5 18.8 4 25.5 4
+                   C30.5 4 34.8 6.6 37 10.6
+                   C38.7 9.6 40.6 9 42.7 9
+                   C49 9 54 14 54.2 20.2
+                   C58.6 21.4 61 25 61 28.8
+                   C61 33.5 57 36 52 36 Z"/>
+        </svg>
+      </button>
+
+      <!-- Nome: ao passar o mouse, as letras se invertem (veja script.js) -->
+      <a class="logo" id="nome" href="index.html" aria-label="nayara almeida">nayara almeida</a>
+    </div>
+
+    <nav class="menu" aria-label="Menu principal">
+      <a href="sobre.html" aria-current="page">about</a>
+      <a href="projetos.html">projects</a>
+      <a href="stuffs.html">stuffs</a>
+      <a href="contato.html">contact</a>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO DA PÁGINA ABOUT
+       O texto vem do arquivo "sobre.txt" (edite só esse arquivo).
+       O que está dentro da div é um texto reserva, caso o arquivo não carregue. -->
+  <main class="conteudo sobre">
+
+    <div>
+      <div id="texto-sobre" class="texto-sobre">
+        <p>Olá! Eu sou a Nayara.</p>
+      </div>
+
+      <!-- Link do currículo (o PDF fica na pasta curriculo/ do repositório) -->
+      <a class="curriculo" href="curriculo/NAYARA_ALMEIDA_CURRICULO_DESIGN_GRAFICO.pdf"
+         target="_blank" rel="noopener">curriculo</a>
+    </div>
+
+    <!-- Espaço da mídia: vídeo (midia/sobre.mp4).
+         Para usar um GIF no lugar, troque a linha do <video> por:
+         <img src="midia/sobre.gif" alt="Descreva a imagem aqui"> -->
+    <div class="midia-sobre">
+      <span aria-hidden="true">espaço para vídeo ou gif</span>
+      <video src="midia/sobre.mp4" autoplay muted loop playsinline
+             aria-label="Vídeo sobre Nayara Almeida"></video>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
