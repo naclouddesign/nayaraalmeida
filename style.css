@@ -31,7 +31,7 @@
   --duracao-troca: 1.4s;       /* velocidade da mudança de cor */
   --desfoque: 70px;            /* menos desfoque = degradê mais definido */
   --duracao-giro: .8s;         /* velocidade do giro de 360º da elipse ao clicar */
-  --rastro-duracao: 1.5s;      /* tempo que a linha do mouse leva para sumir */
+  --rastro-duracao: 3s;        /* tempo que cada pedaço da linha do mouse fica na tela antes de sumir */
   --rastro-espessura: 4px;     /* grossura da linha do mouse */
 }
 

@@ -109,7 +109,8 @@
 })();
 
 /* ---------- 5) RASTRO DO MOUSE ----------
-   Uma linha acompanha o cursor e some depois de alguns segundos.
+   Uma linha acompanha o cursor. Ela fica sempre com a mesma força e some
+   "encolhendo": o começo do traço some primeiro, até chegar no cursor.
    A cor é a do tema atual (muda junto com a elipse).
    Tempo e grossura ficam no style.css (--rastro-duracao, --rastro-espessura). */
 (function () {
@@ -155,13 +156,11 @@
     for (var i = 1; i < pontos.length; i++) {
       var a = pontos[i - 1], b = pontos[i];
       if (b.novo) continue; // não liga o fim de um traço ao começo de outro
-      ctx.globalAlpha = Math.max(0, 1 - (agora - b.t) / v.dur);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
     }
-    ctx.globalAlpha = 1;
 
     if (pontos.length) {
       requestAnimationFrame(desenhar);
