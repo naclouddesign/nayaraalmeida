@@ -37,13 +37,16 @@
 
 :root {
   --texto: #1b1b1b;
-  --fonte-destaque: "Slight Chance", "Georgia", cursive;
+  --fonte-destaque: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --tam-logo: 34pt;            /* tamanho do nome (30–40pt) */
   --tam-menu: 24pt;            /* tamanho do menu (about, projects...) */
   --duracao-espelho: .8s;      /* velocidade do espelhamento do nome */
   --negrito-logo: .045em;      /* "negrito" do nome: 0 = nenhum, .08em = bem forte */
   --duracao-troca: 1.4s;       /* velocidade da mudança de cor */
   --desfoque: 70px;            /* menos desfoque = degradê mais definido */
+  --duracao-giro: .8s;         /* velocidade do giro de 360º da elipse ao clicar */
+  --rastro-duracao: 1.5s;      /* tempo que a linha do mouse leva para sumir */
+  --rastro-espessura: 4px;     /* grossura da linha do mouse */
 }
 
 /* ---------- BASE ---------- */
@@ -243,7 +246,7 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
   transition: transform .3s ease;
 }
 
-/* A nuvem acompanha o tema: usa o tom mais forte (--c3) */
+/* A elipse acompanha o tema: borda no tom mais forte (--c3), centro mais claro */
 .nuvem svg {
   display: block;
   width: calc(var(--tam-logo) * 1.2);
@@ -251,22 +254,36 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
   overflow: visible;
 }
 
-.nuvem path {
-  fill: var(--c3);
+.nuvem ellipse {
   stroke: var(--texto);          /* para tirar o contorno, apague estas 3 linhas */
   stroke-width: 2;
   stroke-linejoin: round;
 }
 
+/* Degradê da elipse: o meio fica mais claro que as bordas */
+.grad-borda  { stop-color: var(--c3); }
+.grad-centro { stop-color: #fff; stop-color: color-mix(in srgb, var(--c3) 30%, #fff); }
+
 .nuvem:hover { transform: translateY(-2px) rotate(-4deg); }
 .nuvem:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
-.nuvem.pulo { animation: pulo .5s ease; }
+.nuvem.pulo { animation: pulo var(--duracao-giro) ease-in-out; }
 
+/* giro de 360º da elipse em torno dela mesma */
 @keyframes pulo {
-  0%   { transform: scale(1); }
-  35%  { transform: scale(.82) rotate(-6deg); }
-  70%  { transform: scale(1.12) rotate(4deg); }
-  100% { transform: scale(1); }
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- RASTRO DO MOUSE ----------
+   O canvas é criado pelo script.js; a cor segue o tema (--c3). */
+
+.rastro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
 }
 
 /* ---------- CONTEÚDO (provisório) ---------- */
@@ -353,4 +370,6 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .mancha, .granulacao, .logo .letra { animation: none !important; }
   .logo { transition: none; }
+  .nuvem.pulo { animation: none; }
+  .rastro { display: none; }
 }

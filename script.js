@@ -107,3 +107,74 @@
     })
     .catch(function () { /* mantém o texto reserva do HTML */ });
 })();
+
+/* ---------- 5) RASTRO DO MOUSE ----------
+   Uma linha acompanha o cursor e some depois de alguns segundos.
+   A cor é a do tema atual (muda junto com a elipse).
+   Tempo e grossura ficam no style.css (--rastro-duracao, --rastro-espessura). */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var tela = document.createElement("canvas");
+  tela.className = "rastro";
+  tela.setAttribute("aria-hidden", "true");
+  document.body.appendChild(tela);
+  var ctx = tela.getContext("2d");
+  var raiz = document.documentElement;
+
+  function ajustar() {
+    var d = window.devicePixelRatio || 1;
+    tela.width = window.innerWidth * d;
+    tela.height = window.innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  ajustar();
+  window.addEventListener("resize", ajustar);
+
+  var pontos = [];
+  var rodando = false;
+
+  function lerVariaveis() {
+    var cs = getComputedStyle(raiz);
+    var dur = parseFloat(cs.getPropertyValue("--rastro-duracao")) || 1.5;
+    var esp = parseFloat(cs.getPropertyValue("--rastro-espessura")) || 4;
+    var cor = cs.getPropertyValue("--c3").trim() || "#FF7AE5";
+    return { dur: dur * 1000, esp: esp, cor: cor };
+  }
+
+  function desenhar() {
+    var v = lerVariaveis();
+    var agora = performance.now();
+    pontos = pontos.filter(function (p) { return agora - p.t < v.dur; });
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = v.cor;
+    ctx.lineWidth = v.esp;
+    for (var i = 1; i < pontos.length; i++) {
+      var a = pontos[i - 1], b = pontos[i];
+      if (b.novo) continue; // não liga o fim de um traço ao começo de outro
+      ctx.globalAlpha = Math.max(0, 1 - (agora - b.t) / v.dur);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    if (pontos.length) {
+      requestAnimationFrame(desenhar);
+    } else {
+      rodando = false;
+    }
+  }
+
+  var ultimo = 0;
+  window.addEventListener("pointermove", function (e) {
+    var agora = performance.now();
+    pontos.push({ x: e.clientX, y: e.clientY, t: agora, novo: agora - ultimo > 200 });
+    ultimo = agora;
+    if (!rodando) { rodando = true; requestAnimationFrame(desenhar); }
+  });
+})();
