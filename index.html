@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>nayara almeida</title>
+  <title>Nayara Almeida</title>
   <meta name="description" content="Portfólio criativo de Nayara Almeida.">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,29 +24,27 @@
   <header class="cabecalho">
     <div class="cabecalho-esquerda">
 
-      <!-- Nuvem: ao clicar, troca a cor do fundo -->
+      <!-- Elipse: ao clicar, gira e troca a cor do fundo -->
       <button class="nuvem" id="botaoNuvem" type="button"
               aria-label="Mudar a cor do fundo" title="Mudar a cor do fundo">
         <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M16 36
-                   C8 36 3 31 3 25
-                   C3 19.5 7 15.5 12.5 14.8
-                   C13.5 8.5 18.8 4 25.5 4
-                   C30.5 4 34.8 6.6 37 10.6
-                   C38.7 9.6 40.6 9 42.7 9
-                   C49 9 54 14 54.2 20.2
-                   C58.6 21.4 61 25 61 28.8
-                   C61 33.5 57 36 52 36 Z"/>
+          <defs>
+          <radialGradient id="gradElipse" cx="50%" cy="50%" r="50%">
+            <stop class="grad-centro" offset="0%"/>
+            <stop class="grad-borda" offset="100%"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="20" rx="29" ry="17" fill="url(#gradElipse)"/>
         </svg>
       </button>
 
       <!-- Nome: ao passar o mouse, as letras se invertem (veja script.js) -->
-      <a class="logo" id="nome" href="index.html" aria-label="nayara almeida">nayara almeida</a>
+      <a class="logo" id="nome" href="index.html" aria-label="Nayara Almeida">Nayara Almeida</a>
     </div>
 
     <nav class="menu" aria-label="Menu principal">
       <a href="sobre.html">about</a>
-      <a href="projetos.html">projects</a>
+      <a href="projetos.html">work</a>
       <a href="stuffs.html">stuffs</a>
       <a href="contato.html">contact</a>
     </nav>

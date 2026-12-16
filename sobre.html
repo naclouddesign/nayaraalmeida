@@ -27,14 +27,14 @@
       <!-- Elipse: ao clicar, gira e troca a cor do fundo -->
       <button class="nuvem" id="botaoNuvem" type="button"
               aria-label="Mudar a cor do fundo" title="Mudar a cor do fundo">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
+        <svg viewBox="0 0 64 40" aria-hidden="true">
           <defs>
-            <radialGradient id="gradElipse" cx="50%" cy="50%" r="50%">
-              <stop class="grad-centro" offset="0%"/>
-              <stop class="grad-borda" offset="100%"/>
-            </radialGradient>
-          </defs>
-          <circle cx="20" cy="20" r="20" fill="url(#gradElipse)"/>
+          <radialGradient id="gradElipse" cx="50%" cy="50%" r="50%">
+            <stop class="grad-centro" offset="0%"/>
+            <stop class="grad-borda" offset="100%"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="20" rx="29" ry="17" fill="url(#gradElipse)"/>
         </svg>
       </button>
 
@@ -44,7 +44,7 @@
 
     <nav class="menu" aria-label="Menu principal">
       <a href="sobre.html" aria-current="page">about</a>
-      <a href="projetos.html">projects</a>
+      <a href="projetos.html">work</a>
       <a href="stuffs.html">stuffs</a>
       <a href="contato.html">contact</a>
     </nav>

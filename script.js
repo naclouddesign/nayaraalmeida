@@ -155,10 +155,7 @@
     for (var i = 1; i < pontos.length; i++) {
       var a = pontos[i - 1], b = pontos[i];
       if (b.novo) continue; // não liga o fim de um traço ao começo de outro
-      // quanto mais velho o trecho, mais fino e mais transparente (some suavemente)
-      var vida = Math.max(0, 1 - (agora - b.t) / v.dur);
-      ctx.globalAlpha = Math.pow(vida, 1.5);
-      ctx.lineWidth = v.esp * (0.25 + 0.75 * vida);
+      ctx.globalAlpha = Math.max(0, 1 - (agora - b.t) / v.dur);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
