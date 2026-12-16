@@ -249,15 +249,9 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
 /* A elipse acompanha o tema: borda no tom mais forte (--c3), centro mais claro */
 .nuvem svg {
   display: block;
-  width: calc(var(--tam-logo) * 1.2);
+  width: var(--tam-logo);
   height: auto;
   overflow: visible;
-}
-
-.nuvem ellipse {
-  stroke: var(--texto);          /* para tirar o contorno, apague estas 3 linhas */
-  stroke-width: 2;
-  stroke-linejoin: round;
 }
 
 /* Degradê da elipse: o meio fica mais claro que as bordas */
@@ -268,10 +262,10 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
 .nuvem:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
 .nuvem.pulo { animation: pulo var(--duracao-giro) ease-in-out; }
 
-/* giro de 360º da elipse em torno dela mesma */
+/* giro de 360º da bolinha em torno dela mesma (vira como uma moeda) */
 @keyframes pulo {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0%   { transform: perspective(400px) rotateY(0deg); }
+  100% { transform: perspective(400px) rotateY(360deg); }
 }
 
 /* ---------- RASTRO DO MOUSE ----------
