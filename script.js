@@ -112,7 +112,10 @@
    Uma linha acompanha o cursor. Ela fica sempre com a mesma força e some
    "encolhendo": o começo do traço some primeiro, até chegar no cursor.
    A cor é a do tema atual (muda junto com a elipse).
-   Tempo e grossura ficam no style.css (--rastro-duracao, --rastro-espessura). */
+   O cursor do mouse vira uma seta desenhada só com linhas, na cor do tema,
+   e a linha sai da ponta dela.
+   Tempo, grossura e tamanho da seta ficam no style.css
+   (--rastro-duracao, --rastro-espessura, --cursor-tamanho). */
 (function () {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -134,13 +137,18 @@
 
   var pontos = [];
   var rodando = false;
+  var pos = null; // posição atual do cursor (null = mouse fora da página)
+
+  // esconde a seta padrão do sistema (a seta colorida é desenhada no canvas)
+  raiz.classList.add("cursor-rastro");
 
   function lerVariaveis() {
     var cs = getComputedStyle(raiz);
     var dur = parseFloat(cs.getPropertyValue("--rastro-duracao")) || 1.5;
     var esp = parseFloat(cs.getPropertyValue("--rastro-espessura")) || 4;
     var cor = cs.getPropertyValue("--c3").trim() || "#FF7AE5";
-    return { dur: dur * 1000, esp: esp, cor: cor };
+    var tam = parseFloat(cs.getPropertyValue("--cursor-tamanho")) || 18;
+    return { dur: dur * 1000, esp: esp, cor: cor, tam: tam };
   }
 
   function desenhar() {
@@ -162,6 +170,17 @@
       ctx.stroke();
     }
 
+    // seta do cursor: ponta no mouse, três linhas (para a direita, para baixo e na diagonal)
+    if (pos) {
+      ctx.beginPath();
+      ctx.moveTo(pos.x + v.tam, pos.y);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.lineTo(pos.x, pos.y + v.tam);
+      ctx.moveTo(pos.x, pos.y);
+      ctx.lineTo(pos.x + v.tam, pos.y + v.tam);
+      ctx.stroke();
+    }
+
     if (pontos.length) {
       requestAnimationFrame(desenhar);
     } else {
@@ -170,8 +189,15 @@
   }
 
   var ultimo = 0;
+  raiz.addEventListener("mouseleave", function () {
+    pos = null;
+    if (!rodando) { rodando = true; requestAnimationFrame(desenhar); }
+  });
+
   window.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return; // no celular não há cursor
     var agora = performance.now();
+    pos = { x: e.clientX, y: e.clientY };
     pontos.push({ x: e.clientX, y: e.clientY, t: agora, novo: agora - ultimo > 200 });
     ultimo = agora;
     if (!rodando) { rodando = true; requestAnimationFrame(desenhar); }

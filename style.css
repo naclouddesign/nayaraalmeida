@@ -33,6 +33,7 @@
   --duracao-giro: .8s;         /* velocidade do giro de 360º da elipse ao clicar */
   --rastro-duracao: 3s;        /* tempo que cada pedaço da linha do mouse fica na tela antes de sumir */
   --rastro-espessura: 4px;     /* grossura da linha do mouse */
+  --cursor-tamanho: 18px;      /* tamanho da seta colorida do cursor */
 }
 
 /* ---------- BASE ---------- */
@@ -256,6 +257,10 @@ h1, h2, h3, .destaque { font-family: var(--fonte-destaque); font-weight: 400; }
 
 /* ---------- RASTRO DO MOUSE ----------
    O canvas é criado pelo script.js; a cor segue o tema (--c3). */
+
+/* com o rastro ligado, a seta do sistema some (a seta colorida é desenhada no canvas) */
+.cursor-rastro,
+.cursor-rastro * { cursor: none !important; }
 
 .rastro {
   position: fixed;
